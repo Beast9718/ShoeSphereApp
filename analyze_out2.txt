@@ -1,0 +1,48 @@
+﻿Analyzing shoesphere...                                         
+
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\add_shoe_screen.dart:149:55 - deprecated_member_use
+   info - Unnecessary use of multiple underscores - lib\features\shoes\presentation\screens\add_shoe_screen.dart:305:42 - unnecessary_underscores
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\edit_shoe_screen.dart:171:55 - deprecated_member_use
+   info - Unnecessary use of multiple underscores - lib\features\shoes\presentation\screens\edit_shoe_screen.dart:319:42 - unnecessary_underscores
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\home_screen.dart:138:46 - deprecated_member_use
+   info - Unnecessary use of multiple underscores - lib\features\shoes\presentation\screens\home_screen.dart:187:31 - unnecessary_underscores
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\home_screen.dart:202:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\home_screen.dart:320:35 - deprecated_member_use
+   info - Unnecessary use of multiple underscores - lib\features\shoes\presentation\screens\home_screen.dart:339:42 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores - lib\features\shoes\presentation\screens\home_screen.dart:340:42 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores - lib\features\shoes\presentation\screens\home_screen.dart:340:46 - unnecessary_underscores
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\home_screen.dart:429:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\home_screen.dart:430:31 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:146:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:150:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:166:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:170:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:185:45 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:189:51 - deprecated_member_use
+   info - Unnecessary use of multiple underscores - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:211:50 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:213:50 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:213:54 - unnecessary_underscores
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:247:54 - deprecated_member_use
+   info - Unnecessary use of multiple underscores - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:339:48 - unnecessary_underscores
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:433:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:468:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:481:52 - deprecated_member_use
+   info - Unnecessary use of multiple underscores - lib\features\shoes\presentation\screens\shoe_detail_screen.dart:505:34 - unnecessary_underscores
+
+flutter : 28 issues found. 
+(ran in 2.8s)
+At line:1 char:1
++ flutter analyze 
+--no-fatal-infos 2>&1 | 
+Out-File -Encoding utf8 
+-File ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (28 issu  
+  es found. (ran in 2.8s):   
+ String) [], RemoteExcept    
+ion
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
