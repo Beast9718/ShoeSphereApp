@@ -66,7 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Text(
                   'Welcome Back!',
                   style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                        color: AppColors.primaryDark,
+                        color: AppColors.primaryLight,
                       ),
                 ),
                 const SizedBox(height: 8),

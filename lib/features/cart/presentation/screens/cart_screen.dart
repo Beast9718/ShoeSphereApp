@@ -97,11 +97,11 @@ class CartScreen extends StatelessWidget {
                                       onTap: () => cartProvider.updateQuantity(item.shoeUid, item.quantity - 1),
                                       child: Container(
                                         padding: const EdgeInsets.all(4),
-                                        decoration: BoxDecoration(
-                                          color: Colors.grey[200],
-                                          borderRadius: BorderRadius.circular(4),
-                                        ),
-                                        child: const Icon(Icons.remove, size: 16),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.inputBackground,
+                                            borderRadius: BorderRadius.circular(4),
+                                          ),
+                                          child: const Icon(Icons.remove, size: 16, color: AppColors.textPrimary),
                                       ),
                                     ),
                                     const SizedBox(width: 8),

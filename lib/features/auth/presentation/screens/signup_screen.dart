@@ -83,7 +83,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 Text(
                   'Create Account',
                   style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                        color: AppColors.primaryDark,
+                        color: AppColors.primaryLight,
                       ),
                 ),
                 const SizedBox(height: 8),

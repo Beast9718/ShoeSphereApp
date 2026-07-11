@@ -113,7 +113,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           Text(
             'Set New Password',
             style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                  color: AppColors.primaryDark,
+                  color: AppColors.primaryLight,
                 ),
           ),
           const SizedBox(height: 16),

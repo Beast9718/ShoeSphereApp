@@ -86,7 +86,7 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
                 _isVerified ? 'Verification Complete' : 'Verify your email',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                      color: _isVerified ? Colors.green : AppColors.primaryDark,
+                      color: _isVerified ? Colors.green : AppColors.primaryLight,
                     ),
               ),
               const SizedBox(height: 16),

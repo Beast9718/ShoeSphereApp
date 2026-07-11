@@ -73,7 +73,7 @@ class ShoeCard extends StatelessWidget {
                           child: Container(
                             padding: const EdgeInsets.all(6),
                             decoration: const BoxDecoration(
-                              color: Colors.white,
+                              color: AppColors.inputBackground,
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
@@ -156,7 +156,7 @@ class ShoeCard extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: AppColors.textPrimary,
+                            color: AppColors.primary,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: const Icon(

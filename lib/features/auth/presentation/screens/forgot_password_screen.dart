@@ -73,7 +73,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           Text(
             'Forgot Password?',
             style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                  color: AppColors.primaryDark,
+                  color: AppColors.primaryLight,
                 ),
           ),
           const SizedBox(height: 16),
@@ -142,7 +142,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           'Check your email',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                color: AppColors.primaryDark,
+                color: AppColors.primaryLight,
               ),
         ),
         const SizedBox(height: 16),
