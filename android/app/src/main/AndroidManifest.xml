@@ -3,7 +3,8 @@
     <application
         android:label="shoesphere"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -32,8 +33,9 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data
-                    android:scheme="https"
-                    android:host="shoesphererailway-production.up.railway.app"
+                    android:scheme="http"
+                    android:host="13.201.52.244"
+                    android:port="8000"
                     android:pathPrefix="/api/v1/auth/password-reset-confirm"/>
             </intent-filter>
 
@@ -43,8 +45,9 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data
-                    android:scheme="https"
-                    android:host="shoesphererailway-production.up.railway.app"
+                    android:scheme="http"
+                    android:host="13.201.52.244"
+                    android:port="8000"
                     android:pathPrefix="/api/v1/auth/verify"/>
             </intent-filter>
         </activity>

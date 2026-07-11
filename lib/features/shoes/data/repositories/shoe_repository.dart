@@ -84,4 +84,36 @@ class ShoeRepository {
       throw Exception('Error deleting shoe: $e');
     }
   }
+
+  Future<void> addReview(String shoeUid, int rating, String reviewText) async {
+    try {
+      final response = await _apiClient.post(
+        '${ApiConstants.baseUrl}/reviews/shoe/$shoeUid',
+        body: {
+          'rating': rating,
+          'review_text': reviewText,
+        },
+      );
+
+      if (response.statusCode != 200 && response.statusCode != 201) {
+        throw Exception('Failed to add review. Status code: ${response.statusCode}\nBody: ${response.body}');
+      }
+    } catch (e) {
+      throw Exception('Error adding review: $e');
+    }
+  }
+
+  Future<void> deleteReview(String reviewUid) async {
+    try {
+      final response = await _apiClient.delete(
+        '${ApiConstants.baseUrl}/reviews/$reviewUid',
+      );
+
+      if (response.statusCode != 200 && response.statusCode != 204) {
+        throw Exception('Failed to delete review. Status code: ${response.statusCode}');
+      }
+    } catch (e) {
+      throw Exception('Error deleting review: $e');
+    }
+  }
 }

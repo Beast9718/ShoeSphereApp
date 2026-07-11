@@ -121,5 +121,39 @@ class ShoeProvider extends ChangeNotifier {
     }
   }
 
-  // Stubs for future Phase 2 operations
+  Future<bool> addReview(String shoeUid, int rating, String reviewText) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _repository.addReview(shoeUid, rating, reviewText);
+      await fetchShoeDetail(shoeUid);
+      return true;
+    } catch (e) {
+      _errorMessage = e.toString();
+      return false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> deleteReview(String shoeUid, String reviewUid) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _repository.deleteReview(reviewUid);
+      await fetchShoeDetail(shoeUid);
+      return true;
+    } catch (e) {
+      _errorMessage = e.toString();
+      return false;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
 }

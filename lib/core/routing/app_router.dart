@@ -8,6 +8,8 @@ import '../../features/auth/presentation/screens/reset_password_screen.dart';
 import '../../features/shoes/presentation/screens/home_screen.dart';
 import '../../features/shoes/presentation/screens/shoe_detail_screen.dart';
 import '../../features/shoes/presentation/screens/add_edit_shoe_screen.dart';
+import '../../features/main/presentation/screens/main_screen.dart';
+import '../../features/auth/presentation/screens/profile_screen.dart';
 
 class AppRouter {
   static final router = GoRouter(
@@ -65,7 +67,11 @@ class AppRouter {
       ),
       GoRoute(
         path: '/home',
-        builder: (context, state) => const HomeScreen(),
+        builder: (context, state) => const MainScreen(),
+      ),
+      GoRoute(
+        path: '/profile',
+        builder: (context, state) => const ProfileScreen(),
       ),
       GoRoute(
         path: '/shoes/add',

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_constants.dart';
 import '../../../core/storage/secure_storage_service.dart';
+import '../data/models/user_model.dart';
 
 class AuthProvider with ChangeNotifier {
   final ApiClient _apiClient = ApiClient();
@@ -16,6 +17,9 @@ class AuthProvider with ChangeNotifier {
 
   bool _isAuthenticated = false;
   bool get isAuthenticated => _isAuthenticated;
+
+  UserModel? _currentUser;
+  UserModel? get currentUser => _currentUser;
 
   Future<void> checkAuthStatus() async {
     final token = await _storageService.getToken();
@@ -326,6 +330,28 @@ class AuthProvider with ChangeNotifier {
       _isLoading = false;
       notifyListeners();
       return false;
+    }
+  }
+
+  Future<void> fetchCurrentUser() async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final response = await _apiClient.get(ApiConstants.me);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        _currentUser = UserModel.fromJson(data);
+      } else {
+        _errorMessage = 'Failed to load user profile: ${response.statusCode}';
+      }
+    } catch (e) {
+      _errorMessage = 'Network error fetching user profile: $e';
+    } finally {
+      _isLoading = false;
+      notifyListeners();
     }
   }
 }

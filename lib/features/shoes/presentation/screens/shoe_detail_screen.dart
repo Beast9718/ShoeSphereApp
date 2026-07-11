@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../providers/shoe_provider.dart';
+import '../../../cart/providers/cart_provider.dart';
+import '../../../cart/data/models/cart_item.dart';
+import '../../../favorites/providers/favorites_provider.dart';
 
 class ShoeDetailScreen extends StatefulWidget {
   final String shoeUid;
@@ -181,6 +185,27 @@ class _ShoeDetailScreenState extends State<ShoeDetailScreen> {
                       ),
                     ),
                   ),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: CircleAvatar(
+                      backgroundColor: Colors.black54,
+                      child: Consumer<FavoritesProvider>(
+                        builder: (context, favProvider, child) {
+                          final isFav = favProvider.isFavorite(widget.shoeUid);
+                          return IconButton(
+                            icon: Icon(
+                              isFav ? Icons.favorite : Icons.favorite_border,
+                              color: isFav ? AppColors.error : Colors.white,
+                              size: 20,
+                            ),
+                            onPressed: () {
+                              favProvider.toggleFavorite(widget.shoeUid);
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ),
                 ],
               ),
               SliverPadding(
@@ -227,10 +252,19 @@ class _ShoeDetailScreenState extends State<ShoeDetailScreen> {
                     _buildInfoRow('Category', shoe.category),
                     _buildInfoRow('Stock Available', '${shoe.stock}'),
                     _buildInfoRow('Published On', shoe.publishedAt),
-                    const SizedBox(height: 24),
-                    const Text(
-                      'Reviews',
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Reviews',
+                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                        ),
+                        TextButton.icon(
+                          onPressed: () => _showAddReviewSheet(context, shoe.uid),
+                          icon: const Icon(Icons.rate_review_outlined, size: 20),
+                          label: const Text('Add Review'),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 16),
                     if (shoe.reviews == null || shoe.reviews!.isEmpty)
@@ -271,6 +305,48 @@ class _ShoeDetailScreenState extends State<ShoeDetailScreen> {
                                       review.createdAt.split('T').first,
                                       style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
                                     ),
+                                    const SizedBox(width: 8),
+                                    IconButton(
+                                      icon: const Icon(Icons.delete_outline, color: AppColors.error, size: 20),
+                                      padding: EdgeInsets.zero,
+                                      constraints: const BoxConstraints(),
+                                      onPressed: () async {
+                                        final confirm = await showDialog<bool>(
+                                          context: context,
+                                          builder: (ctx) => AlertDialog(
+                                            title: const Text('Delete Review'),
+                                            content: const Text('Are you sure you want to delete this review?'),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () => Navigator.of(ctx).pop(false),
+                                                child: const Text('Cancel'),
+                                              ),
+                                              ElevatedButton(
+                                                onPressed: () => Navigator.of(ctx).pop(true),
+                                                style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
+                                                child: const Text('Delete'),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+
+                                        if (confirm == true && context.mounted) {
+                                          final provider = context.read<ShoeProvider>();
+                                          final success = await provider.deleteReview(shoe.uid, review.uid);
+                                          if (context.mounted) {
+                                            if (success) {
+                                              ScaffoldMessenger.of(context).showSnackBar(
+                                                const SnackBar(content: Text('Review deleted successfully')),
+                                              );
+                                            } else {
+                                              ScaffoldMessenger.of(context).showSnackBar(
+                                                SnackBar(content: Text('Failed to delete review: ${provider.errorMessage}')),
+                                              );
+                                            }
+                                          }
+                                        }
+                                      },
+                                    ),
                                   ],
                                 ),
                                 const SizedBox(height: 8),
@@ -288,6 +364,65 @@ class _ShoeDetailScreenState extends State<ShoeDetailScreen> {
                 ),
               ),
             ],
+          ),
+          bottomNavigationBar: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 10,
+                  offset: const Offset(0, -5),
+                ),
+              ],
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            child: SafeArea(
+              child: Row(
+                children: [
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('Price', style: TextStyle(color: AppColors.textSecondary, fontSize: 14)),
+                      Text(
+                        '\$${shoe.price.toStringAsFixed(2)}',
+                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 24, color: AppColors.textPrimary),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 24),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        context.read<CartProvider>().addToCart(
+                          CartItem(
+                            shoeUid: shoe.uid,
+                            name: shoe.name,
+                            price: shoe.price,
+                            imageUrl: (shoe.imageUrl != null && shoe.imageUrl!.isNotEmpty) ? shoe.imageUrl!.first : '',
+                            quantity: 1,
+                          ),
+                        );
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('${shoe.name} added to cart'),
+                            duration: const Duration(seconds: 1),
+                          ),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      ),
+                      child: const Text('Add to Cart', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         );
       },
@@ -326,6 +461,118 @@ class _ShoeDetailScreenState extends State<ShoeDetailScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  void _showAddReviewSheet(BuildContext context, String shoeUid) {
+    double selectedRating = 5;
+    final reviewController = TextEditingController();
+    final formKey = GlobalKey<FormState>();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
+          child: Container(
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            padding: const EdgeInsets.all(24),
+            child: Form(
+              key: formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      margin: const EdgeInsets.only(bottom: 20),
+                      decoration: BoxDecoration(
+                        color: Colors.grey[300],
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                  Text(
+                    'Write a Review',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 20),
+                  Center(
+                    child: RatingBar.builder(
+                      initialRating: 5,
+                      minRating: 1,
+                      direction: Axis.horizontal,
+                      allowHalfRating: false,
+                      itemCount: 5,
+                      itemPadding: const EdgeInsets.symmetric(horizontal: 4.0),
+                      itemBuilder: (context, _) => const Icon(
+                        Icons.star,
+                        color: Colors.amber,
+                      ),
+                      onRatingUpdate: (rating) {
+                        selectedRating = rating;
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  TextFormField(
+                    controller: reviewController,
+                    maxLines: 4,
+                    decoration: const InputDecoration(
+                      hintText: 'Share your experience with this shoe...',
+                      labelText: 'Review Text',
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter review text';
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 24),
+                  ElevatedButton(
+                    onPressed: () async {
+                      if (formKey.currentState!.validate()) {
+                        final provider = context.read<ShoeProvider>();
+                        final success = await provider.addReview(
+                          shoeUid,
+                          selectedRating.toInt(),
+                          reviewController.text.trim(),
+                        );
+                        if (context.mounted) {
+                          if (success) {
+                            Navigator.pop(context);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Review added successfully')),
+                            );
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('Failed to add review: ${provider.errorMessage}')),
+                            );
+                          }
+                        }
+                      }
+                    },
+                    child: const Text('Submit Review'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
